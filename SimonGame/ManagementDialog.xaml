@@ -1,0 +1,76 @@
+﻿<Window x:Class="SimonGame.ManagementDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Patientenverwaltung" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Background="#2E2E2E" Margin="0,0,1,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Titel -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="Patientenverwaltung"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#00BCD4"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,20"/>
+
+        <!-- Eingabefelder -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Vorname:"
+                   Foreground="White"
+                   Margin="20,5,5,5"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 x:Name="txtVorname"
+                 Margin="5,5,20,5"
+                 Padding="5" TextChanged="txtVorname_TextChanged"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Text="Nachname:"
+                   Foreground="White"
+                   Margin="20,5,5,5"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 x:Name="txtNachname"
+                 Margin="5,5,20,5"
+                 Padding="5" TextChanged="txtNachname_TextChanged"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0"
+                   Text="Geburtsdatum:"
+                   Foreground="White"
+                   Margin="20,5,5,5"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center"/>
+        <DatePicker Grid.Row="3" Grid.Column="1"
+                    x:Name="dpGeburtsdatum"
+                    Margin="5,5,20,5"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    Margin="20">
+            <Button Content="Speichern"
+                    x:Name="btnSpeichern"
+                    Width="100"
+                    Margin="0,0,10,0" Click="btnSpeichern_Click"/>
+            <Button Content="Zurück"
+                    x:Name="btnZurueck"
+                    Width="100" Click="btnZurueck_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+        
